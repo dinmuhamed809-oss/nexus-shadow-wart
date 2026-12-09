@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="NEXUS: SHADOW WAR — мобильная 2D-арена героев против монстров.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>NEXUS: SHADOW WAR</title>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span><div><b>NEXUS</b><small>SHADOW WAR</small></div></div>
+      <div class="top-stats">
+        <span class="stat-chip">ВОЛНА <b id="wave">1</b></span>
+        <span class="stat-chip">УРОВЕНЬ <b id="level">1</b></span>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Звук">♫</button>
+    </header>
+
+    <section id="menuScreen" class="screen menu-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">МОБИЛЬНАЯ АРЕНА · СЕЗОН 01</p>
+        <h1>SHADOW<br><em>WAR</em></h1>
+        <p class="intro">Собери героя. Переживи волны монстров. Стань легендой Нексуса.</p>
+      </div>
+      <div class="section-label">ВЫБЕРИ ГЕРОЯ</div>
+      <div class="hero-grid">
+        <button class="hero-card selected" data-hero="vanguard">
+          <span class="hero-symbol vanguard-symbol">✦</span><b>СТРАЖ</b>
+          <small>Баланс · ближний бой</small><span class="hero-attr">ЗДОРОВЬЕ  ♥♥♥</span>
+        </button>
+        <button class="hero-card" data-hero="ranger">
+          <span class="hero-symbol ranger-symbol">➶</span><b>РЕЙНДЖЕР</b>
+          <small>Скорость · точность</small><span class="hero-attr">УРОН  ◆◆◆</span>
+        </button>
+        <button class="hero-card" data-hero="mystic">
+          <span class="hero-symbol mystic-symbol">✧</span><b>МИСТИК</b>
+          <small>Магия · усиление</small><span class="hero-attr">МАГИЯ  ✧✧✧</span>
+        </button>
+      </div>
+      <button id="startBtn" class="primary-btn">НАЧАТЬ БОЙ <span>→</span></button>
+      <p class="menu-note">Игра создана для вертикального экрана Android</p>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="battle-hud">
+        <div class="health-wrap"><div class="hud-caption"><span id="heroName">СТРАЖ</span><span id="hpText">100 / 100</span></div><div class="bar"><i id="hpBar"></i></div></div>
+        <div class="xp-wrap"><div class="hud-caption"><span>ОПЫТ</span><span id="xpText">0 / 30</span></div><div class="bar xp-bar"><i id="xpBar"></i></div></div>
+      </div>
+      <div class="arena-wrap">
+        <canvas id="gameCanvas" aria-label="Игровая арена"></canvas>
+        <div id="toast" class="toast"></div>
+        <div id="pauseOverlay" class="pause-overlay hidden">
+          <div class="pause-card"><p class="eyebrow">ПЕРЕДЫШКА</p><h2>ПАУЗА</h2><button id="resumeBtn" class="primary-btn">ПРОДОЛЖИТЬ</button><button id="menuBtn" class="secondary-btn">В МЕНЮ</button></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="joystick-area"><div id="joystick" class="joystick"><div id="stick" class="stick"></div></div><span>ДВИЖЕНИЕ</span></div>
+        <div class="right-controls">
+          <button id="specialBtn" class="special-btn"><span>✧</span><small>НАВЫК</small></button>
+          <button id="attackBtn" class="attack-btn"><span>⚔</span><small>АТАКА</small></button>
+        </div>
+      </div>
+      <div class="bottom-hint">Удерживай джойстик для движения · нажимай «Атака»</div>
+    </section>
+
+    <section id="endScreen" class="screen end-screen hidden">
+      <p class="eyebrow">РЕЗУЛЬТАТ МИССИИ</p><h2 id="endTitle">ПОБЕДА!</h2>
+      <div class="result-panel"><div><small>ДОСТИГНУТАЯ ВОЛНА</small><b id="finalWave">1</b></div><div><small>УНИЧТОЖЕНО МОНСТРОВ</small><b id="finalKills">0</b></div></div>
+      <button id="againBtn" class="primary-btn">ИГРАТЬ СНОВА →</button>
+      <button id="endMenuBtn" class="secondary-btn">В ГЛАВНОЕ МЕНЮ</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
